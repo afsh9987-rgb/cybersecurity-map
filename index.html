@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة الأمن السيبراني | Cybersecurity Domains Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1120;
+    --surface:#121d33;
+    --surface-2:#17233d;
+    --border:#233254;
+    --text:#e9eefb;
+    --muted:#93a1c2;
+    --muted-2:#6b7aa1;
+    --teal:#2dd4bf;
+    --violet:#a78bfa;
+    --amber:#fbbf24;
+    --rose:#fb7185;
+    --sky:#38bdf8;
+    --emerald:#34d399;
+    --orange:#fb923c;
+    --indigo:#818cf8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.display{ font-family:'Cairo', sans-serif; }
+  html[dir="ltr"] body{ font-family:'Cairo', sans-serif; }
+
+  /* ---------- animated background layers ---------- */
+  #rain{ position:fixed; inset:0; opacity:.16; pointer-events:none; z-index:0; }
+  #glow{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,20%), rgba(45,212,191,0.10), transparent 60%);
+    transition:background .25s ease;
+  }
+  .orb{ position:fixed; border-radius:50%; filter:blur(70px); opacity:.25; pointer-events:none; z-index:0; }
+  .orb1{ width:420px; height:420px; background:var(--teal); top:-120px; right:-100px; animation:float1 22s ease-in-out infinite; }
+  .orb2{ width:360px; height:360px; background:var(--violet); bottom:-100px; left:-100px; animation:float2 26s ease-in-out infinite; }
+  .orb3{ width:300px; height:300px; background:var(--sky); top:40%; left:50%; animation:float3 30s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{transform:translate(0,0);} 50%{transform:translate(-60px,80px);} }
+  @keyframes float2{ 0%,100%{transform:translate(0,0);} 50%{transform:translate(70px,-60px);} }
+  @keyframes float3{ 0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-40%,-55%) scale(1.15);} }
+
+  .page{ position:relative; z-index:1; }
+
+  /* ---------- top nav ---------- */
+  .navbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 5vw;
+    background:rgba(10,17,32,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    gap:14px; flex-wrap:wrap;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .brand .mark{
+    width:36px; height:36px; border-radius:10px;
+    background:linear-gradient(135deg, var(--teal), var(--sky));
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; box-shadow:0 0 24px rgba(45,212,191,0.35);
+  }
+  .brand .name{ font-family:'Cairo', sans-serif; font-weight:800; font-size:18px; letter-spacing:.3px;}
+  .brand .name span{ color:var(--teal); }
+  .nav-right{ display:flex; align-items:center; gap:20px; }
+  .lang-toggle{
+    display:flex; align-items:center; background:var(--surface); border:1px solid var(--border);
+    border-radius:999px; padding:4px; cursor:pointer; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700;
+  }
+  .lang-toggle .opt{ padding:7px 14px; border-radius:999px; color:var(--muted-2); transition:.2s; }
+  .lang-toggle .opt.active{ background:linear-gradient(135deg, var(--teal), var(--sky)); color:#04141a; }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; padding:80px 5vw 40px; text-align:center; }
+  .hero-inner{ max-width:820px; margin:0 auto;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--teal); background:rgba(45,212,191,0.08);
+    border:1px solid rgba(45,212,191,0.3); padding:6px 16px; border-radius:999px;
+    margin-bottom:22px; letter-spacing:.5px;
+  }
+  .hero h1{
+    font-size:clamp(32px, 5vw, 54px);
+    font-weight:900; line-height:1.25;
+    background:linear-gradient(90deg, #ffffff 30%, var(--teal) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:16px;
+  }
+  .hero p{ color:var(--muted); font-size:16.5px; line-height:1.9; max-width:620px; margin:0 auto 8px;}
+
+  .stats{ display:flex; gap:34px; justify-content:center; margin-top:34px; flex-wrap:wrap;}
+  .stat{ text-align:center; }
+  .stat b{ font-family:'Cairo',sans-serif; font-size:26px; display:block; color:var(--text);}
+  .stat span{ font-size:12.5px; color:var(--muted-2); }
+
+  /* ---------- breadcrumb ---------- */
+  .breadcrumb{
+    max-width:1100px; margin:0 auto 26px; padding:0 5vw;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; color:var(--muted-2);
+  }
+  .breadcrumb .crumb{ cursor:pointer; transition:.2s; }
+  .breadcrumb .crumb:hover{ color:var(--teal); }
+  .breadcrumb .crumb.current{ color:var(--text); font-weight:700; cursor:default; }
+  .breadcrumb .sep{ opacity:.5; }
+
+  /* ---------- search ---------- */
+  .search-wrap{ max-width:480px; margin:0 auto 30px; position:relative; }
+  .search-wrap input{
+    width:100%; padding:14px 48px 14px 16px; border-radius:14px;
+    background:var(--surface); border:1px solid var(--border); color:var(--text);
+    font-family:inherit; font-size:15px; outline:none; transition:.2s;
+  }
+  html[dir="ltr"] .search-wrap input{ padding:14px 16px 14px 48px; }
+  .search-wrap input:focus{ border-color:var(--teal); box-shadow:0 0 0 4px rgba(45,212,191,0.12); }
+  .search-wrap .icon{ position:absolute; top:50%; transform:translateY(-50%); color:var(--muted-2); font-size:16px;}
+  html[dir="rtl"] .search-wrap .icon{ right:16px; }
+  html[dir="ltr"] .search-wrap .icon{ left:16px; }
+
+  /* ---------- hub cards (home) ---------- */
+  .hub-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+    max-width:1100px; margin:0 auto 90px; padding:0 5vw;
+  }
+  @media (max-width:860px){ .hub-grid{ grid-template-columns:1fr; } }
+  .hub-card{
+    --c:var(--teal);
+    position:relative; cursor:pointer; text-align:center;
+    background:linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--border); border-radius:22px; padding:38px 26px;
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .hub-card:hover{ transform:translateY(-8px) scale(1.01); border-color:var(--c); box-shadow:0 20px 44px -18px var(--c); }
+  .hub-card .icon{
+    width:64px; height:64px; margin:0 auto 18px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    font-size:30px; background:color-mix(in srgb, var(--c) 18%, transparent); border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .hub-card h3{ font-size:20px; font-weight:800; margin-bottom:10px; }
+  .hub-card p{ color:var(--muted); font-size:13.5px; line-height:1.8; }
+  .hub-card .go{ margin-top:16px; font-size:13px; color:var(--c); font-weight:700; }
+
+  /* ---------- generic section ---------- */
+  main{ padding-bottom:40px; }
+  .section-label{
+    display:flex; align-items:center; gap:14px; max-width:1240px; margin:0 auto 22px; padding:0 5vw;
+  }
+  .section-label h2{ font-size:22px; font-weight:800; white-space:nowrap;}
+  .section-label .line{ height:1px; background:var(--border); flex:1;}
+  .section-label small{ color:var(--muted-2); font-size:13px;}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:18px; max-width:1240px; margin:0 auto 90px; padding:0 5vw;
+  }
+  .card{
+    --c: var(--teal);
+    position:relative;
+    background:linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--border);
+    border-radius:18px; padding:22px 22px 20px;
+    cursor:pointer; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ transform:translateY(-5px); border-color:var(--c); box-shadow:0 14px 34px -14px var(--c);}
+  .card .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .card .icon{
+    width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; background:color-mix(in srgb, var(--c) 18%, transparent); border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .card .tag{ font-size:11px; color:var(--c); background:color-mix(in srgb, var(--c) 14%, transparent); padding:4px 10px; border-radius:999px; font-weight:700;}
+  .card h3{ font-size:17px; margin-bottom:8px; font-weight:800;}
+  .card p{ color:var(--muted); font-size:13.5px; line-height:1.75; min-height:40px;}
+  .card .go{ margin-top:14px; font-size:13px; color:var(--c); display:flex; align-items:center; gap:6px; font-weight:700;}
+  .card.hidden{ display:none; }
+  .card .level{ font-size:11px; color:var(--muted-2); margin-top:4px; }
+
+  /* ---------- detail view ---------- */
+  #detail{ display:none; max-width:900px; margin:0 auto; padding:0 5vw 100px; }
+  .back-btn{
+    display:inline-flex; align-items:center; gap:8px; color:var(--muted); background:var(--surface);
+    border:1px solid var(--border); padding:9px 18px; border-radius:999px; cursor:pointer; font-size:14px;
+    margin-bottom:30px; transition:.2s; font-family:inherit;
+  }
+  .back-btn:hover{ color:var(--text); border-color:var(--muted-2);}
+  .detail-head{ display:flex; align-items:center; gap:18px; margin-bottom:22px; flex-wrap:wrap;}
+  .detail-head .icon{
+    width:64px; height:64px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-size:30px; background:color-mix(in srgb, var(--c) 18%, transparent); border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    flex-shrink:0;
+  }
+  .detail-head h2{ font-size:clamp(22px,4vw,32px); font-weight:900;}
+  .detail-head .tag{ font-size:12px; color:var(--c); background:color-mix(in srgb, var(--c) 14%, transparent); padding:5px 12px; border-radius:999px; font-weight:700; display:inline-block; margin-top:6px;}
+
+  .panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px 24px; margin-bottom:18px;
+  }
+  .panel h4{ font-size:15px; color:var(--c); margin-bottom:14px; display:flex; align-items:center; gap:8px; font-weight:800;}
+  .panel p.def{ color:var(--text); font-size:15.5px; line-height:2; }
+  .focus-list{ list-style:none; display:grid; gap:12px; }
+  .focus-list li{ display:flex; gap:10px; color:var(--muted); font-size:14.5px; line-height:1.8; align-items:flex-start;}
+  .focus-list li .dot{ color:var(--c); flex-shrink:0; margin-top:2px;}
+  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip{
+    font-size:13px; color:var(--text); background:var(--surface-2); border:1px solid var(--border);
+    padding:7px 14px; border-radius:10px; cursor:pointer; transition:.2s;
+  }
+  .chip:hover{ border-color:var(--c); color:var(--c); }
+  .related{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+  .related .r-card{
+    flex:1; min-width:150px; background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+    padding:12px 14px; cursor:pointer; transition:.2s; font-size:13.5px; display:flex; align-items:center; gap:8px;
+  }
+  .related .r-card:hover{ border-color:var(--muted-2); transform:translateY(-2px);}
+  .meta-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .meta-pill{ font-size:12px; background:var(--surface-2); border:1px solid var(--border); padding:5px 12px; border-radius:999px; color:var(--muted); }
+
+  footer{
+    text-align:center; padding:34px 5vw 44px; color:var(--muted-2); font-size:13px;
+    border-top:1px solid var(--border); margin-top:20px; position:relative; z-index:1;
+  }
+  footer b{ color:var(--muted); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    #rain{ display:none; }
+    .orb{ animation:none; }
+    .card,.hub-card,.back-btn,.related .r-card{ transition:none; }
+  }
+  ::selection{ background:rgba(45,212,191,0.3); }
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:var(--surface-2); border-radius:10px; border:1px solid var(--border);}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div id="glow"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="page">
+<nav class="navbar">
+  <div class="brand" onclick="goHome()">
+    <div class="mark">🛡️</div>
+    <div class="name" id="brandName">خريطة <span>الأمن السيبراني</span></div>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle" onclick="toggleLang()">
+      <span class="opt" id="optAr">عربي</span>
+      <span class="opt" id="optEn">EN</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="heroSection">
+  <div class="hero-inner">
+    <div class="eyebrow" id="heroEyebrow">🔐 مرجع تفاعلي شامل</div>
+    <h1 id="heroTitle">استكشف عالم الأمن السيبراني</h1>
+    <p id="heroSubtitle">اختر من وين تبدأ: الأقسام التقنية، الأساسيات، أو الشهادات المهنية.</p>
+    <div class="stats" id="statsRow"></div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer id="footerText">
+  إعداد <b>عبدالمحسن هباش</b> — خريطة الأمن السيبراني التفاعلية
+</footer>
+</div>
+
+<script>
+/* ================= UI TEXT ================= */
+const UI = {
+  ar:{
+    brand:'خريطة <span>الأمن السيبراني</span>',
+    eyebrow:'🔐 مرجع تفاعلي شامل',
+    title:'استكشف عالم الأمن السيبراني',
+    subtitle:'اختر من وين تبدأ: الأقسام التقنية، الأساسيات، أو الشهادات المهنية.',
+    searchPh:'ابحث...',
+    statDomains:'قسم رئيسي', statSubs:'موضوع أساسي', statCerts:'شهادة مهنية',
+    back:'رجوع',
+    home:'الرئيسية',
+    exploreLabel:'استكشف ←',
+    defLabel:'📖 التعريف',
+    focusLabel:'🎯 على وش يركّز هذا القسم',
+    subsLabel:'🧩 مواضيع تندرج تحت هذا القسم',
+    relatedLabel:'🔗 أقسام ذات صلة',
+    usageLabel:'⚙️ كيف يُستخدم',
+    benefitLabel:'✅ وش الفايدة',
+    coversLabel:'📚 وش تغطي',
+    certBenefitLabel:'💼 وش راح تفيدك',
+    issuerLabel:'الجهة المصدرة', levelLabel:'المستوى',
+    footer:'إعداد <b>عبدالمحسن هباش</b> — خريطة الأمن السيبراني التفاعلية',
+    hubs:[
+      { id:'domains', icon:'🗺️', color:'var(--teal)', name:'أقسام الأمن السيبراني', desc:'استكشف التخصصات الكبرى مثل الدفاع، الهجوم، الحوكمة، والأمن السحابي، وتفرعاتها.' },
+      { id:'fundamentals', icon:'🔐', color:'var(--violet)', name:'أساسيات الأمن السيبراني', desc:'المفاهيم الجوهرية اللي لازم تعرفها قبل أي تخصص، بشرح تفصيلي لكل موضوع.' },
+      { id:'certs', icon:'🎓', color:'var(--amber)', name:'الشهادات الاحترافية', desc:'أهم الشهادات المهنية بالمجال، وش تغطي كل وحدة ووش راح تفيدك بمسارك المهني.' }
+    ],
+    categoriesLabel:'الفئات الكبرى', domainsInCatLabel:'الأقسام الفرعية',
+    fundamentalsLabel:'المواضيع الأساسية', certsLabel:'الشهادات'
+  },
+  en:{
+    brand:'Cybersecurity <span>Domain Map</span>',
+    eyebrow:'🔐 A Complete Interactive Reference',
+    title:'Explore the World of Cybersecurity',
+    subtitle:'Pick where to start: technical domains, fundamentals, or professional certifications.',
+    searchPh:'Search...',
+    statDomains:'Core Domains', statSubs:'Core Topics', statCerts:'Certifications',
+    back:'Back',
+    home:'Home',
+    exploreLabel:'Explore →',
+    defLabel:'📖 Definition',
+    focusLabel:'🎯 What This Domain Focuses On',
+    subsLabel:'🧩 Topics Under This Domain',
+    relatedLabel:'🔗 Related Domains',
+    usageLabel:'⚙️ How It Is Used',
+    benefitLabel:'✅ Why It Matters',
+    coversLabel:'📚 What It Covers',
+    certBenefitLabel:'💼 How It Helps Your Career',
+    issuerLabel:'Issuer', levelLabel:'Level',
+    footer:'Prepared by <b>Abdulmohsen Habbash</b> — Interactive Cybersecurity Domain Map',
+    hubs:[
+      { id:'domains', icon:'🗺️', color:'var(--teal)', name:'Cybersecurity Domains', desc:'Explore major specializations like defense, offense, governance, and cloud security, and their sub-domains.' },
+      { id:'fundamentals', icon:'🔐', color:'var(--violet)', name:'Cybersecurity Fundamentals', desc:'The core concepts you need before any specialty, with a full breakdown of each topic.' },
+      { id:'certs', icon:'🎓', color:'var(--amber)', name:'Professional Certifications', desc:'The top certifications in the field — what each one covers and how it helps your career.' }
+    ],
+    categoriesLabel:'Major Categories', domainsInCatLabel:'Sub-Domains',
+    fundamentalsLabel:'Core Topics', certsLabel:'Certifications'
+  }
+};
+
+/* ================= CATEGORIES ================= */
+const categories = [
+  { id:"defensive", icon:"🛡️", color:"var(--sky)",
+    ar:{ name:"الأمن الدفاعي", desc:"الأقسام اللي تركز على بناء الحماية ومنع الاختراقات قبل ما تصير." },
+    en:{ name:"Defensive Security", desc:"Domains focused on building protection and preventing breaches before they happen." },
+    domainIds:["network","appsec","infosec","endpoint","iam","mobile","iot"]
+  },
+  { id:"offensive", icon:"🎯", color:"var(--rose)",
+    ar:{ name:"الأمن الهجومي", desc:"محاكاة أساليب المهاجمين لاكتشاف الثغرات قبل أن يستغلها أحد." },
+    en:{ name:"Offensive Security", desc:"Simulating attacker techniques to find vulnerabilities before they're exploited." },
+    domainIds:["pentest"]
+  },
+  { id:"operations", icon:"🛰️", color:"var(--teal)",
+    ar:{ name:"العمليات الأمنية والاستجابة", desc:"المراقبة المستمرة، اكتشاف الحوادث، والتحقيق فيها بعد وقوعها." },
+    en:{ name:"Security Operations & Response", desc:"Continuous monitoring, detecting incidents, and investigating them after they occur." },
+    domainIds:["soc","ir","forensics","cti"]
+  },
+  { id:"governance", icon:"📋", color:"var(--amber)",
+    ar:{ name:"الحوكمة والإدارة", desc:"ربط الأمن السيبراني بالسياسات والمخاطر ومتطلبات الأعمال." },
+    en:{ name:"Governance & Management", desc:"Connecting cybersecurity to policy, risk, and business requirements." },
+    domainIds:["grc"]
+  },
+  { id:"cloudcat", icon:"☁️", color:"var(--emerald)",
+    ar:{ name:"الأمن السحابي", desc:"حماية البيانات والخدمات المستضافة على منصات الحوسبة السحابية." },
+    en:{ name:"Cloud Security", desc:"Protecting data and services hosted on cloud computing platforms." },
+    domainIds:["cloud"]
+  }
+];
+
+/* ================= DOMAINS ================= */
+const domains = [
+  { id:"network", icon:"🌐", color:"var(--sky)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"أمن الشبكات",
+      short:"حماية البنية التحتية للشبكات من الاختراق والتنصت وسوء الاستخدام.",
+      def:"أمن الشبكات هو مجموعة الممارسات والتقنيات المستخدمة لحماية سلامة وسرية الشبكات وبياناتها المتنقلة عبرها، من خلال مراقبة حركة البيانات ومنع الوصول غير المصرح به.",
+      focus:["تصميم وتقسيم الشبكات (Segmentation) لتقليل نطاق أي اختراق.","أنظمة كشف ومنع التسلل (IDS/IPS).","الشبكات الافتراضية الخاصة (VPN) وتأمين الاتصال عن بعد.","مراقبة حركة البيانات وتحليلها لاكتشاف السلوك المشبوه.","تأمين البروتوكولات والخدمات المستخدمة داخل الشبكة."],
+      subs:["الجدران النارية المتقدمة (NGFW)","VPN","IDS/IPS","تقسيم الشبكات (VLAN/Segmentation)","بروتوكولات TCP/IP الآمنة","مراقبة الحزم (Packet Analysis)","الشبكات اللاسلكية الآمنة"]
+    },
+    en:{ tag:"Defensive", name:"Network Security",
+      short:"Protecting network infrastructure from intrusion, eavesdropping, and misuse.",
+      def:"Network security is the set of practices and technologies used to protect the integrity and confidentiality of networks and the data traveling across them, by monitoring traffic and preventing unauthorized access.",
+      focus:["Network design and segmentation to reduce the blast radius of any breach.","Intrusion detection and prevention systems (IDS/IPS).","VPNs and securing remote connectivity.","Monitoring and analyzing traffic to spot suspicious behavior.","Hardening the protocols and services used inside the network."],
+      subs:["Next-Gen Firewalls (NGFW)","VPN","IDS/IPS","Network Segmentation (VLAN)","Secure TCP/IP Protocols","Packet Analysis","Secure Wireless Networks"]
+    }
+  },
+  { id:"appsec", icon:"💻", color:"var(--violet)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"أمن التطبيقات",
+      short:"تأمين البرمجيات والتطبيقات من الثغرات منذ مرحلة التطوير وحتى التشغيل.",
+      def:"أمن التطبيقات يركّز على حماية البرمجيات من الثغرات البرمجية والهجمات التي تستهدف كود التطبيق نفسه، ويشمل ذلك مراحل التصميم والتطوير والاختبار والتشغيل.",
+      focus:["البرمجة الآمنة (Secure Coding) وتفادي الثغرات الشائعة.","اختبار التطبيقات (SAST/DAST) لاكتشاف الثغرات مبكرًا.","التعامل الآمن مع المدخلات لمنع هجمات مثل SQL Injection وXSS.","دمج الأمن ضمن دورة تطوير البرمجيات (DevSecOps).","إدارة المكتبات والاعتماديات الخارجية (Dependencies)."],
+      subs:["OWASP Top 10","SQL Injection","Cross-Site Scripting (XSS)","اختبار الكود الثابت (SAST)","اختبار الكود الديناميكي (DAST)","DevSecOps","تأمين واجهات البرمجة (API Security)"]
+    },
+    en:{ tag:"Defensive", name:"Application Security",
+      short:"Securing software and apps against vulnerabilities from development through production.",
+      def:"Application security focuses on protecting software from code-level vulnerabilities and attacks that target the application itself, spanning design, development, testing, and runtime.",
+      focus:["Secure coding practices that avoid common vulnerability classes.","SAST/DAST testing to catch vulnerabilities early.","Safe input handling to prevent attacks like SQL Injection and XSS.","Embedding security into the software development lifecycle (DevSecOps).","Managing third-party libraries and dependencies."],
+      subs:["OWASP Top 10","SQL Injection","Cross-Site Scripting (XSS)","Static Analysis (SAST)","Dynamic Analysis (DAST)","DevSecOps","API Security"]
+    }
+  },
+  { id:"infosec", icon:"🗂️", color:"var(--amber)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"أمن المعلومات",
+      short:"حماية البيانات نفسها بغض النظر عن الشكل أو الوسيط اللي تكون فيه.",
+      def:"أمن المعلومات هو المجال الأشمل الذي يهتم بحماية البيانات في جميع أشكالها الرقمية والورقية من الوصول أو التعديل أو الإتلاف غير المصرح به.",
+      focus:["تصنيف البيانات حسب حساسيتها (Data Classification).","التحكم بالوصول حسب مبدأ الحد الأدنى من الصلاحيات.","حماية البيانات في حالات السكون والنقل والاستخدام.","إدارة دورة حياة المعلومات من الإنشاء وحتى الإتلاف الآمن.","الامتثال لمعايير حماية البيانات."],
+      subs:["تصنيف البيانات","التحكم في الوصول (Access Control)","منع تسرب البيانات (DLP)","إدارة السجلات (Records Management)","خصوصية البيانات"]
+    },
+    en:{ tag:"Defensive", name:"Information Security",
+      short:"Protecting the data itself, regardless of the form or medium it lives in.",
+      def:"Information security is the broader field concerned with protecting data in all its digital and physical forms from unauthorized access, alteration, or destruction.",
+      focus:["Classifying data according to its sensitivity.","Enforcing least-privilege access control.","Protecting data at rest, in transit, and in use.","Managing the information lifecycle from creation to secure disposal.","Complying with data protection standards."],
+      subs:["Data Classification","Access Control","Data Loss Prevention (DLP)","Records Management","Data Privacy"]
+    }
+  },
+  { id:"cloud", icon:"☁️", color:"var(--emerald)", category:"cloudcat",
+    ar:{ tag:"حديث", name:"أمن السحابة",
+      short:"تأمين البيانات والخدمات المستضافة على منصات الحوسبة السحابية.",
+      def:"أمن السحابة يتعامل مع التحديات الأمنية الخاصة بالبيئات السحابية مثل AWS وAzure وGoogle Cloud، ويشمل إعدادات الوصول، وتأمين التخزين، ومسؤولية الأمن المشتركة بين مزود الخدمة والعميل.",
+      focus:["فهم نموذج المسؤولية المشتركة بين المزود والعميل.","إدارة الهوية والصلاحيات في البيئات السحابية (Cloud IAM).","تأمين التخزين السحابي ومنع الإعدادات الخاطئة (Misconfiguration).","مراقبة الأحمال العاملة السحابية (Workload Security).","الامتثال الأمني للبيئات متعددة السحابة (Multi-Cloud)."],
+      subs:["نموذج المسؤولية المشتركة","CSPM","تأمين الحاويات (Containers)","Kubernetes Security","إدارة المفاتيح السحابية (KMS)","البنية بدون خادم (Serverless)"]
+    },
+    en:{ tag:"Modern", name:"Cloud Security",
+      short:"Securing data and services hosted on cloud computing platforms.",
+      def:"Cloud security addresses the unique security challenges of cloud environments like AWS, Azure, and Google Cloud, covering access configuration, storage protection, and the shared responsibility model.",
+      focus:["Understanding the shared responsibility model between provider and customer.","Managing identity and access in cloud environments (Cloud IAM).","Securing cloud storage and preventing misconfigurations.","Monitoring cloud workload security.","Meeting compliance requirements across multi-cloud environments."],
+      subs:["Shared Responsibility Model","CSPM","Container Security","Kubernetes Security","Cloud Key Management (KMS)","Serverless Security"]
+    }
+  },
+  { id:"endpoint", icon:"🖥️", color:"var(--rose)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"أمن نقاط النهاية",
+      short:"حماية الأجهزة الطرفية مثل الحواسيب والخوادم من البرمجيات الخبيثة.",
+      def:"أمن نقاط النهاية يهتم بحماية كل جهاز يتصل بالشبكة كنقطة نهاية، مثل الحواسيب المكتبية والخوادم، من خلال أدوات الكشف والاستجابة ومنع تنفيذ البرمجيات الضارة.",
+      focus:["أنظمة الكشف والاستجابة لنقاط النهاية (EDR).","إدارة مكافحة الفيروسات والبرمجيات الخبيثة.","التحكم في الأجهزة الطرفية والوسائط القابلة للإزالة.","تطبيق سياسات التصحيح والتحديث بشكل دوري.","تأمين أنظمة التشغيل وتقوية الإعدادات (Hardening)."],
+      subs:["EDR/XDR","مكافحة البرمجيات الخبيثة","تقوية الأنظمة (Hardening)","إدارة الأجهزة المحمولة (MDM)","التحكم بالوسائط الخارجية"]
+    },
+    en:{ tag:"Defensive", name:"Endpoint Security",
+      short:"Protecting endpoint devices like computers and servers from malware.",
+      def:"Endpoint security protects every device that connects to the network as an endpoint using detection and response tools that prevent malicious code from running.",
+      focus:["Endpoint Detection and Response (EDR) systems.","Anti-malware and antivirus management.","Controlling peripheral devices and removable media.","Enforcing regular patching and update policies.","Hardening operating systems and configurations."],
+      subs:["EDR/XDR","Anti-Malware","System Hardening","Mobile Device Management (MDM)","Removable Media Control"]
+    }
+  },
+  { id:"iam", icon:"🔑", color:"var(--indigo)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"إدارة الهوية والوصول",
+      short:"ضبط من يستطيع الوصول لأي مورد، ومتى، وبأي صلاحية.",
+      def:"إدارة الهوية والوصول (IAM) تعنى بضمان أن الشخص أو النظام الصحيح فقط هو من يستطيع الوصول للموارد الصحيحة في الوقت المناسب، عبر آليات مصادقة وتفويض دقيقة.",
+      focus:["إدارة دورة حياة الهوية من الإنشاء وحتى الإلغاء.","المصادقة متعددة العوامل (MFA) وتوحيد تسجيل الدخول (SSO).","التحكم بالوصول القائم على الأدوار (RBAC).","مراقبة الحسابات ذات الصلاحيات العالية (Privileged Access).","تدقيق ومراجعة الصلاحيات بشكل دوري."],
+      subs:["MFA","Single Sign-On (SSO)","RBAC","إدارة الحسابات المميزة (PAM)","بروتوكولات الهوية (SAML/OAuth)"]
+    },
+    en:{ tag:"Defensive", name:"Identity & Access Management",
+      short:"Controlling who can access which resource, when, and with what permission.",
+      def:"Identity and Access Management (IAM) ensures that only the right person or system can access the right resources at the right time, through precise authentication and authorization mechanisms.",
+      focus:["Managing identity lifecycle from creation to deactivation.","Multi-factor authentication (MFA) and Single Sign-On (SSO).","Role-Based Access Control (RBAC).","Monitoring privileged accounts.","Periodic access review and auditing."],
+      subs:["MFA","Single Sign-On (SSO)","RBAC","Privileged Access Management (PAM)","Identity Protocols (SAML/OAuth)"]
+    }
+  },
+  { id:"ir", icon:"🚨", color:"var(--orange)", category:"operations",
+    ar:{ tag:"تشغيلي", name:"الاستجابة للحوادث",
+      short:"التعامل السريع والمنظم مع أي اختراق أو حادثة أمنية عند وقوعها.",
+      def:"الاستجابة للحوادث هي العملية المنظمة للتعامل مع الحوادث الأمنية بمراحلها المختلفة، بدءًا من التحضير والاكتشاف وحتى الاحتواء والاستئصال والتعافي واستخلاص الدروس.",
+      focus:["بناء خطة استجابة للحوادث وفريق مختص (CSIRT).","الكشف المبكر عن الحوادث وتصنيف خطورتها.","احتواء الحادثة ومنع انتشارها داخل البيئة.","التعافي واستعادة الأنظمة بعد المعالجة.","توثيق الحادثة واستخلاص الدروس المستفادة."],
+      subs:["خطة الاستجابة للحوادث","فرق CSIRT","الاحتواء والاستئصال","التعافي من الكوارث (DR)","تحليل السبب الجذري"]
+    },
+    en:{ tag:"Operational", name:"Incident Response",
+      short:"Handling any breach or security incident quickly and in an organized way.",
+      def:"Incident response is the structured process for handling security incidents through their phases — preparation, detection, containment, eradication, recovery, and lessons learned.",
+      focus:["Building an incident response plan and a dedicated team (CSIRT).","Early detection and severity classification of incidents.","Containing incidents to prevent them from spreading.","Recovering and restoring systems after remediation.","Documenting incidents and extracting lessons learned."],
+      subs:["Incident Response Plan","CSIRT Teams","Containment & Eradication","Disaster Recovery (DR)","Root Cause Analysis"]
+    }
+  },
+  { id:"pentest", icon:"🎯", color:"var(--rose)", category:"offensive",
+    ar:{ tag:"هجومي", name:"اختبار الاختراق والأمن الهجومي",
+      short:"محاكاة هجمات حقيقية لاكتشاف الثغرات قبل أن يستغلها المهاجمون.",
+      def:"الأمن الهجومي يشمل محاكاة أساليب المهاجمين الفعليين لاكتشاف نقاط الضعف في الأنظمة والشبكات والتطبيقات بشكل استباقي، عبر اختبارات اختراق مصرح بها وتقارير مفصلة للمعالجة.",
+      focus:["استطلاع الهدف وجمع المعلومات (Reconnaissance).","اكتشاف واستغلال الثغرات بطريقة أخلاقية ومصرح بها.","محاكاة الفريق الأحمر (Red Teaming) لاختبار الدفاعات الشاملة.","كتابة تقارير فنية توضح الثغرة وأثرها وطريقة الإصلاح.","اختبار الهندسة الاجتماعية على العنصر البشري."],
+      subs:["Red Team","اختبار اختراق الشبكات","اختبار اختراق التطبيقات","الهندسة الاجتماعية العملية","تقييم الثغرات (Vulnerability Assessment)"]
+    },
+    en:{ tag:"Offensive", name:"Penetration Testing & Offensive Security",
+      short:"Simulating real attacks to find vulnerabilities before attackers do.",
+      def:"Offensive security involves simulating real attacker techniques to proactively uncover weaknesses in systems, networks, and applications, through authorized penetration tests and detailed remediation reports.",
+      focus:["Reconnaissance and information gathering on the target.","Discovering and exploiting vulnerabilities ethically and with authorization.","Red Teaming to test an organization's overall defenses.","Writing technical reports that explain the vulnerability, its impact, and the fix.","Testing the human element through social engineering."],
+      subs:["Red Team","Network Penetration Testing","Application Penetration Testing","Applied Social Engineering","Vulnerability Assessment"]
+    }
+  },
+  { id:"grc", icon:"📋", color:"var(--amber)", category:"governance",
+    ar:{ tag:"إداري", name:"الحوكمة والمخاطر والامتثال",
+      short:"ربط الأمن السيبراني بالسياسات والقوانين ومتطلبات الأعمال.",
+      def:"الحوكمة والمخاطر والامتثال (GRC) هو الإطار الذي يربط ممارسات الأمن السيبراني بأهداف المؤسسة، عبر وضع السياسات، وتقييم المخاطر، وضمان الالتزام بالمعايير والأنظمة القانونية.",
+      focus:["وضع سياسات وإجراءات أمنية واضحة على مستوى المؤسسة.","تقييم المخاطر وترتيب أولوياتها حسب الأثر والاحتمالية.","الامتثال للمعايير الدولية والمحلية.","إدارة المخاطر المرتبطة بالأطراف الثالثة والموردين.","التدقيق الأمني الدوري والتقارير الإدارية."],
+      subs:["ISO 27001","إدارة المخاطر","سياسات الأمن","الامتثال التنظيمي","تدقيق الأطراف الثالثة"]
+    },
+    en:{ tag:"Managerial", name:"Governance, Risk & Compliance",
+      short:"Connecting cybersecurity to policy, law, and business requirements.",
+      def:"Governance, Risk, and Compliance (GRC) is the framework that ties cybersecurity practices to organizational goals, through setting policies, assessing risk, and ensuring adherence to standards and regulations.",
+      focus:["Establishing clear organization-wide security policies and procedures.","Assessing risk and prioritizing it by impact and likelihood.","Complying with international and local standards.","Managing risk tied to third parties and vendors.","Periodic security auditing and management reporting."],
+      subs:["ISO 27001","Risk Management","Security Policies","Regulatory Compliance","Third-Party Auditing"]
+    }
+  },
+  { id:"forensics", icon:"🔍", color:"var(--sky)", category:"operations",
+    ar:{ tag:"تحقيقي", name:"التحقيق الجنائي الرقمي",
+      short:"جمع وتحليل الأدلة الرقمية بعد وقوع حادثة أمنية أو جريمة إلكترونية.",
+      def:"التحقيق الجنائي الرقمي هو علم جمع وتحليل وحفظ الأدلة الرقمية من الأجهزة والأنظمة بطريقة تحافظ على سلامتها القانونية، بهدف فهم ما حدث أثناء حادثة أمنية أو جريمة إلكترونية.",
+      focus:["الحفاظ على سلسلة حيازة الأدلة (Chain of Custody).","استخراج وتحليل البيانات من الأقراص والذاكرة.","تحليل السجلات (Logs) لإعادة بناء تسلسل الأحداث.","استرجاع البيانات المحذوفة أو المخفية.","إعداد تقارير فنية قابلة للاستخدام القانوني."],
+      subs:["تحليل القرص الصلب","تحليل الذاكرة (Memory Forensics)","سلسلة حيازة الأدلة","تحليل السجلات","الطب الشرعي للشبكات"]
+    },
+    en:{ tag:"Investigative", name:"Digital Forensics",
+      short:"Collecting and analyzing digital evidence after a security incident or cybercrime.",
+      def:"Digital forensics is the science of collecting, analyzing, and preserving digital evidence from devices and systems in a way that maintains its legal integrity.",
+      focus:["Maintaining chain of custody for evidence.","Extracting and analyzing data from disks and memory.","Analyzing logs to reconstruct the sequence of events.","Recovering deleted or hidden data.","Preparing technical reports suitable for legal use."],
+      subs:["Disk Analysis","Memory Forensics","Chain of Custody","Log Analysis","Network Forensics"]
+    }
+  },
+  { id:"iot", icon:"📡", color:"var(--emerald)", category:"defensive",
+    ar:{ tag:"حديث", name:"أمن إنترنت الأشياء",
+      short:"تأمين الأجهزة المتصلة كالكاميرات والحساسات والأجهزة الذكية.",
+      def:"أمن إنترنت الأشياء (IoT) يركّز على حماية الأجهزة المتصلة بالإنترنت ذات الموارد المحدودة، مثل الكاميرات الذكية والحساسات، والتي غالبًا ما تكون أهدافًا سهلة بسبب ضعف إعداداتها الافتراضية.",
+      focus:["تأمين بيانات الاعتماد الافتراضية وتغييرها فور التشغيل.","تحديث البرامج الثابتة (Firmware) للأجهزة بانتظام.","عزل أجهزة إنترنت الأشياء في شبكات منفصلة.","تشفير الاتصال بين الأجهزة والخوادم.","مراقبة سلوك الأجهزة لاكتشاف أي نشاط غير طبيعي."],
+      subs:["تأمين البرامج الثابتة (Firmware)","عزل شبكات IoT","بروتوكولات الاتصال الآمنة","إدارة بيانات الاعتماد الافتراضية"]
+    },
+    en:{ tag:"Modern", name:"IoT Security",
+      short:"Securing connected devices like cameras, sensors, and smart devices.",
+      def:"IoT security focuses on protecting resource-constrained internet-connected devices, which are often easy targets due to weak default configurations.",
+      focus:["Securing and changing default credentials immediately after setup.","Regularly updating device firmware.","Isolating IoT devices on separate networks.","Encrypting communication between devices and servers.","Monitoring device behavior to spot abnormal activity."],
+      subs:["Firmware Security","IoT Network Isolation","Secure Communication Protocols","Default Credential Management"]
+    }
+  },
+  { id:"mobile", icon:"📱", color:"var(--violet)", category:"defensive",
+    ar:{ tag:"دفاعي", name:"أمن الأجهزة المحمولة",
+      short:"حماية الهواتف والأجهزة اللوحية وتطبيقاتها من التهديدات.",
+      def:"أمن الأجهزة المحمولة يهتم بحماية الهواتف الذكية والأجهزة اللوحية وبياناتها وتطبيقاتها، نظرًا لطبيعتها المتنقلة وتعرضها لتهديدات مختلفة عن الأجهزة التقليدية.",
+      focus:["تأمين أنظمة التشغيل المحمولة (iOS/Android).","فحص التطبيقات قبل تثبيتها للتأكد من سلامتها.","إدارة الأجهزة المحمولة للمؤسسات (MDM).","حماية البيانات عند فقدان أو سرقة الجهاز.","تأمين الاتصال عبر الشبكات العامة غير الموثوقة."],
+      subs:["MDM","فحص تطبيقات الجوال","التشفير على مستوى الجهاز","الشبكات العامة غير الآمنة","إدارة التطبيقات المحمولة (MAM)"]
+    },
+    en:{ tag:"Defensive", name:"Mobile Security",
+      short:"Protecting phones, tablets, and their apps from threats.",
+      def:"Mobile security protects smartphones, tablets, their data, and apps — given their mobile nature and exposure to threats different from traditional devices.",
+      focus:["Securing mobile operating systems (iOS/Android).","Vetting apps before installation for safety.","Enterprise Mobile Device Management (MDM).","Protecting data when a device is lost or stolen.","Securing connections over untrusted public networks."],
+      subs:["MDM","Mobile App Vetting","Device-Level Encryption","Untrusted Public Networks","Mobile Application Management (MAM)"]
+    }
+  },
+  { id:"soc", icon:"🛰️", color:"var(--teal)", category:"operations",
+    ar:{ tag:"تشغيلي", name:"مركز العمليات الأمنية",
+      short:"المراقبة المستمرة على مدار الساعة لاكتشاف التهديدات والاستجابة لها.",
+      def:"مركز العمليات الأمنية (SOC) هو فريق وبنية تقنية مخصصة لمراقبة الأنظمة والشبكات على مدار الساعة، لاكتشاف الأنشطة المشبوهة والتعامل معها بسرعة قبل أن تتحول إلى حوادث كبرى.",
+      focus:["المراقبة المستمرة على مدار الساعة (24/7).","تحليل الأحداث الأمنية عبر أنظمة SIEM.","فرز التنبيهات وتحديد أولوياتها.","التنسيق مع فرق الاستجابة للحوادث عند الحاجة.","أتمتة الاستجابة عبر أنظمة SOAR."],
+      subs:["SIEM","SOAR","فرز التنبيهات (Triage)","مراقبة الأحداث الأمنية","لوحات المراقبة (Dashboards)"]
+    },
+    en:{ tag:"Operational", name:"Security Operations Center",
+      short:"Round-the-clock monitoring to detect and respond to threats.",
+      def:"A Security Operations Center (SOC) is a dedicated team and technical infrastructure that monitors systems and networks 24/7, detecting suspicious activity and handling it quickly.",
+      focus:["Continuous 24/7 monitoring.","Analyzing security events through SIEM systems.","Triaging and prioritizing alerts.","Coordinating with incident response teams when needed.","Automating response through SOAR systems."],
+      subs:["SIEM","SOAR","Alert Triage","Security Event Monitoring","Monitoring Dashboards"]
+    }
+  },
+  { id:"cti", icon:"🕵️", color:"var(--indigo)", category:"operations",
+    ar:{ tag:"استخباراتي", name:"استخبارات التهديدات",
+      short:"جمع وتحليل المعلومات عن المهاجمين وأساليبهم لاستباق الهجمات.",
+      def:"استخبارات التهديدات (Threat Intelligence) هي عملية جمع وتحليل المعلومات المتعلقة بالمهاجمين وأدواتهم وأساليبهم، لمساعدة المؤسسات على فهم التهديدات المحتملة والاستعداد لها مسبقًا.",
+      focus:["جمع المعلومات من مصادر مفتوحة ومغلقة (OSINT).","تحليل أساليب وتكتيكات المهاجمين (TTPs).","تتبع مجموعات التهديد المستمر المتقدم (APT).","تحويل المعلومات الخام إلى استخبارات قابلة للتنفيذ.","مشاركة مؤشرات الاختراق (IOCs) مع الفرق الأخرى."],
+      subs:["OSINT","مؤشرات الاختراق (IOCs)","إطار MITRE ATT&CK","تتبع مجموعات APT","تحليل البرمجيات الخبيثة"]
+    },
+    en:{ tag:"Intelligence", name:"Threat Intelligence",
+      short:"Collecting and analyzing information on attackers and their methods to stay ahead of attacks.",
+      def:"Threat intelligence is the process of collecting and analyzing information about attackers, their tools, and their methods, helping organizations prepare for potential threats in advance.",
+      focus:["Gathering information from open and closed sources (OSINT).","Analyzing attacker tactics, techniques, and procedures (TTPs).","Tracking Advanced Persistent Threat (APT) groups.","Turning raw information into actionable intelligence.","Sharing Indicators of Compromise (IOCs) with other teams."],
+      subs:["OSINT","Indicators of Compromise (IOCs)","MITRE ATT&CK Framework","APT Group Tracking","Malware Analysis"]
+    }
+  }
+];
+
+/* ================= FUNDAMENTALS ================= */
+const fundamentals = [
+  { id:"encryption", icon:"🔒", color:"var(--teal)",
+    ar:{ name:"التشفير (متماثل وغير متماثل)", short:"تحويل البيانات لصيغة غير مفهومة إلا لمن يملك المفتاح الصحيح.",
+      def:"التشفير هو عملية تحويل البيانات المقروءة إلى صيغة مشفرة غير مفهومة، بحيث لا يستطيع أحد فك تشفيرها والوصول للمعلومة الأصلية إلا من يملك المفتاح الصحيح.",
+      usage:"يستخدم لحماية البيانات المخزنة (Data at Rest) والبيانات المنقولة عبر الشبكة (Data in Transit)، مثل تشفير الاتصال بين المتصفح والموقع عبر HTTPS، وتشفير الملفات والأقراص الصلبة. يوجد نوعان رئيسيان: التشفير المتماثل (Symmetric) اللي يستخدم نفس المفتاح للتشفير وفك التشفير، والتشفير غير المتماثل (Asymmetric) اللي يستخدم زوج مفاتيح عام وخاص.",
+      benefit:"يحمي سرية البيانات حتى لو وقعت بيد جهة غير مصرح لها، ويعتبر خط الدفاع الأخير في حال اختراق باقي طبقات الحماية."
+    },
+    en:{ name:"Encryption (Symmetric & Asymmetric)", short:"Turning data into a form only someone with the right key can understand.",
+      def:"Encryption is the process of converting readable data into an unreadable encoded form, so that only someone holding the correct key can decrypt it and access the original information.",
+      usage:"Used to protect data at rest and data in transit, such as encrypting the connection between a browser and a website via HTTPS, or encrypting files and hard drives. There are two main types: Symmetric encryption, which uses the same key to encrypt and decrypt, and Asymmetric encryption, which uses a public/private key pair.",
+      benefit:"Protects the confidentiality of data even if it falls into unauthorized hands, and is considered the last line of defense if other protection layers are breached."
+    }
+  },
+  { id:"cia", icon:"⚖️", color:"var(--sky)",
+    ar:{ name:"ثالوث CIA", short:"السرية، السلامة، والتوافر — الإطار الأساسي لأي قرار أمني.",
+      def:"ثالوث CIA هو نموذج أساسي يتكون من ثلاثة مبادئ: السرية (Confidentiality) بمعنى أن المعلومة تصل فقط لمن يستحقها، والسلامة (Integrity) بمعنى أن البيانات ما تتغير أو تتلاعب فيها جهة غير مصرح لها، والتوافر (Availability) بمعنى أن النظام والبيانات متاحة للمستخدمين المصرح لهم وقت ما يحتاجونها.",
+      usage:"يستخدم كإطار مرجعي لأي قرار أمني أو تصميم نظام حماية، فأي إجراء أمني لازم يوازن بين هذي المبادئ الثلاثة.",
+      benefit:"يساعد المختصين على تقييم أي ثغرة أو حادثة أمنية بناءً على أي من هذي المبادئ تأثرت، وبالتالي تحديد الأولوية والاستجابة المناسبة."
+    },
+    en:{ name:"The CIA Triad", short:"Confidentiality, Integrity, and Availability — the base framework for every security decision.",
+      def:"The CIA Triad is a core model made of three principles: Confidentiality (information reaches only those who should see it), Integrity (data isn't altered by unauthorized parties), and Availability (systems and data are accessible to authorized users when needed).",
+      usage:"Used as the reference framework for any security decision or protection design — every security control has to balance these three principles.",
+      benefit:"Helps professionals assess any vulnerability or incident based on which of these principles was affected, which drives the priority and appropriate response."
+    }
+  },
+  { id:"mfa", icon:"📲", color:"var(--violet)",
+    ar:{ name:"المصادقة الثنائية (2FA/MFA)", short:"طبقة حماية إضافية تتطلب أكثر من وسيلة لإثبات الهوية.",
+      def:"المصادقة الثنائية (2FA) أو متعددة العوامل (MFA) هي طبقة حماية إضافية تتطلب من المستخدم إثبات هويته بأكثر من وسيلة واحدة، مثل كلمة المرور بالإضافة لرمز يصل للهاتف أو بصمة.",
+      usage:"تستخدم عند تسجيل الدخول للحسابات الحساسة كالبريد الإلكتروني والحسابات البنكية والأنظمة الإدارية، وتشمل وسائل مثل تطبيقات المصادقة، الرسائل النصية، أو مفاتيح الأمان الفيزيائية.",
+      benefit:"حتى لو سُرقت كلمة المرور، ما يقدر المهاجم يدخل الحساب بدون العامل الثاني، وهذا يقلل بشكل كبير من نجاح هجمات اختراق الحسابات."
+    },
+    en:{ name:"Two-Factor / Multi-Factor Authentication", short:"An extra protection layer that requires more than one way to prove identity.",
+      def:"Two-Factor Authentication (2FA) or Multi-Factor Authentication (MFA) is an extra security layer requiring the user to prove their identity with more than one method, such as a password plus a code sent to their phone or a fingerprint.",
+      usage:"Used when logging into sensitive accounts like email, banking, and administrative systems, through methods like authenticator apps, SMS codes, or physical security keys.",
+      benefit:"Even if a password is stolen, an attacker can't get into the account without the second factor, which greatly reduces the success rate of account takeover attacks."
+    }
+  },
+  { id:"firewall", icon:"🧱", color:"var(--amber)",
+    ar:{ name:"الجدار الناري (Firewall)", short:"يراقب حركة البيانات ويسمح أو يمنع مرورها حسب قواعد محددة.",
+      def:"الجدار الناري هو نظام أمني يراقب حركة البيانات الداخلة والخارجة من الشبكة أو الجهاز، ويسمح أو يمنع مرورها بناءً على قواعد أمنية محددة مسبقًا.",
+      usage:"يستخدم لحماية حدود الشبكة بمنع الوصول غير المصرح به، ويتوفر كجدار ناري للشبكات أو جدار ناري لجهاز واحد، وأيضًا جدران نارية متقدمة (NGFW) تفحص محتوى البيانات نفسه.",
+      benefit:"يعتبر خط الدفاع الأول اللي يمنع الكثير من محاولات الاختراق والوصول غير المصرح به قبل ما توصل للأنظمة الداخلية."
+    },
+    en:{ name:"Firewall", short:"Monitors traffic and allows or blocks it based on defined rules.",
+      def:"A firewall is a security system that monitors incoming and outgoing traffic on a network or device, allowing or blocking it based on predefined security rules.",
+      usage:"Used to protect the network perimeter by blocking unauthorized access, available as a network firewall, a host-based firewall, or as a Next-Gen Firewall (NGFW) that inspects data content itself.",
+      benefit:"Considered the first line of defense that blocks many intrusion attempts before they ever reach internal systems."
+    }
+  },
+  { id:"password", icon:"🔑", color:"var(--rose)",
+    ar:{ name:"إدارة كلمات المرور", short:"إنشاء وتخزين واستخدام كلمات مرور قوية وفريدة لكل حساب.",
+      def:"إدارة كلمات المرور هي مجموعة الممارسات والأدوات المستخدمة لإنشاء وتخزين واستخدام كلمات مرور قوية وفريدة لكل حساب، بدلاً من تكرار نفس كلمة المرور بأكثر من مكان.",
+      usage:"تشمل استخدام مدراء كلمات المرور (Password Managers) لتوليد وتخزين كلمات مرور معقدة، وتطبيق سياسات قوة كلمة المرور، وعدم إعادة استخدام نفس كلمة المرور بين الحسابات.",
+      benefit:"يقلل من خطر اختراق عدة حسابات دفعة وحدة في حال تسرب كلمة مرور واحدة، ويجعل تخمين أو كسر كلمة المرور أصعب بكثير على المهاجمين."
+    },
+    en:{ name:"Password Management", short:"Creating, storing, and using strong, unique passwords for each account.",
+      def:"Password management is the set of practices and tools used to create, store, and use strong, unique passwords for each account, instead of reusing the same password everywhere.",
+      usage:"Includes using password managers to generate and store complex passwords, enforcing password strength policies, and avoiding password reuse across accounts.",
+      benefit:"Reduces the risk of multiple accounts being compromised at once if one password leaks, and makes guessing or cracking passwords much harder for attackers."
+    }
+  },
+  { id:"backup", icon:"💾", color:"var(--emerald)",
+    ar:{ name:"النسخ الاحتياطي والتعافي من الكوارث", short:"أخذ نسخ دورية من البيانات المهمة لاسترجاعها عند الحاجة.",
+      def:"النسخ الاحتياطي هو أخذ نسخ دورية من البيانات المهمة وتخزينها بمكان آمن ومنفصل، بحيث يمكن استرجاعها في حال فقدان أو تلف أو تشفير البيانات الأصلية (مثل هجمات الفدية).",
+      usage:"يستخدم عبر استراتيجيات مثل قاعدة 3-2-1 (ثلاث نسخ، على وسيطين مختلفين، نسخة واحدة خارج الموقع)، ويرتبط بخطط التعافي من الكوارث (Disaster Recovery) اللي تحدد كيفية استعادة العمليات بعد أي حادثة كبرى.",
+      benefit:"يضمن استمرارية العمل وتقليل الخسائر في حال وقوع هجوم فدية أو عطل تقني أو كارثة، بدل ما تكون البيانات المفقودة نهائية."
+    },
+    en:{ name:"Backup & Disaster Recovery", short:"Taking periodic copies of important data so it can be restored when needed.",
+      def:"Backup means taking periodic copies of important data and storing them in a safe, separate location, so they can be restored if the original data is lost, corrupted, or encrypted (as in ransomware attacks).",
+      usage:"Used through strategies like the 3-2-1 rule (three copies, on two different media, one copy off-site), and ties into Disaster Recovery plans that define how operations are restored after a major incident.",
+      benefit:"Ensures business continuity and reduces losses in the event of a ransomware attack, technical failure, or disaster, instead of data loss being permanent."
+    }
+  },
+  { id:"patching", icon:"🩹", color:"var(--sky)",
+    ar:{ name:"التحديثات والتصحيحات الأمنية", short:"إصلاح ثغرات مكتشفة حديثًا عبر تحديثات دورية للأنظمة.",
+      def:"التصحيحات الأمنية (Patching) هي تحديثات تصدرها الشركات المصنعة للبرمجيات والأنظمة لإصلاح ثغرات أمنية مكتشفة حديثًا.",
+      usage:"يستخدم من خلال تطبيق سياسة دورية ومنظمة لتحديث الأنظمة والتطبيقات فور توفر التصحيحات، مع إعطاء أولوية للثغرات عالية الخطورة.",
+      benefit:"كثير من الاختراقات الكبرى تصير بسبب استغلال ثغرات معروفة لها تصحيح متوفر لكن ما تم تطبيقه، فالتحديث المستمر يسد هذي الفجوة ويقلل سطح الهجوم."
+    },
+    en:{ name:"Patching & Security Updates", short:"Fixing newly discovered vulnerabilities through regular system updates.",
+      def:"Security patching refers to updates released by software and system vendors to fix newly discovered security vulnerabilities.",
+      usage:"Applied through a regular, organized policy of updating systems and applications as soon as patches are available, prioritizing high-severity vulnerabilities.",
+      benefit:"Many major breaches happen because of known vulnerabilities that had an available patch that was never applied — continuous patching closes this gap and reduces the attack surface."
+    }
+  },
+  { id:"socialeng", icon:"🎭", color:"var(--orange)",
+    ar:{ name:"الهندسة الاجتماعية", short:"خداع الأشخاص نفسياً للحصول على معلومات حساسة أو الوصول لأنظمة.",
+      def:"الهندسة الاجتماعية هي أسلوب يعتمد على خداع الأشخاص نفسياً للحصول على معلومات حساسة أو الوصول لأنظمة، بدل استغلال ثغرة تقنية.",
+      usage:"تظهر بأشكال مثل التصيد الاحتيالي (Phishing) عبر البريد الإلكتروني، أو انتحال شخصية موظف دعم فني، أو استغلال الثقة للوصول لمكان محظور فيزيائيًا.",
+      benefit:"فهم أساليب الهندسة الاجتماعية يساعد الأفراد والموظفين يتعرفون على محاولات الخداع ويتجنبونها، وهذا يعتبر من أهم طبقات الحماية لأن العنصر البشري غالبًا أضعف حلقة في منظومة الأمان."
+    },
+    en:{ name:"Social Engineering", short:"Psychologically manipulating people to obtain sensitive information or access.",
+      def:"Social engineering is a technique that relies on psychologically manipulating people to obtain sensitive information or access to systems, rather than exploiting a technical vulnerability.",
+      usage:"Appears in forms like email phishing, impersonating IT support staff, or exploiting trust to gain unauthorized physical access.",
+      benefit:"Understanding social engineering tactics helps individuals and employees recognize and avoid deception attempts — this is one of the most important protection layers since humans are often the weakest link."
+    }
+  },
+  { id:"policies", icon:"📜", color:"var(--indigo)",
+    ar:{ name:"سياسات الأمان", short:"قواعد وإجراءات موثقة تحدد كيفية التعامل الآمن مع الأنظمة والبيانات.",
+      def:"سياسات الأمان هي مجموعة القواعد والإجراءات الموثقة اللي تحدد كيف يجب التعامل مع المعلومات والأنظمة داخل المؤسسة لضمان حمايتها.",
+      usage:"تشمل سياسات استخدام الأجهزة، سياسات كلمات المرور، سياسات الوصول عن بعد، وسياسات التعامل مع البيانات الحساسة، وتُلزم جميع الموظفين بإتباعها.",
+      benefit:"توحّد فهم الجميع لما هو مقبول وما هو ممنوع، وتقلل من الأخطاء البشرية العشوائية، وتوفر أساس واضح للمحاسبة والتدقيق عند وقوع أي مخالفة."
+    },
+    en:{ name:"Security Policies", short:"Documented rules and procedures for how systems and data should be handled safely.",
+      def:"Security policies are the set of documented rules and procedures that define how information and systems inside an organization must be handled to ensure their protection.",
+      usage:"Include acceptable use policies, password policies, remote access policies, and sensitive data handling policies, and are binding on all employees.",
+      benefit:"Aligns everyone's understanding of what's acceptable and what isn't, reduces random human error, and provides a clear basis for accountability and auditing when a violation occurs."
+    }
+  },
+  { id:"zerotrust", icon:"🚫", color:"var(--teal)",
+    ar:{ name:"نموذج الثقة الصفرية (Zero Trust)", short:"لا تثق بأي شيء تلقائيًا — تحقق من كل شيء.",
+      def:"الثقة الصفرية هو نموذج أمني يقوم على مبدأ \"لا تثق بأي شيء تلقائيًا، تحقق من كل شيء\"، سواء كان الطلب صادر من داخل الشبكة أو خارجها.",
+      usage:"يطبق عبر التحقق المستمر من هوية كل مستخدم وجهاز قبل منح الوصول، وتقسيم الشبكة لأجزاء صغيرة (Micro-segmentation)، ومنح الحد الأدنى من الصلاحيات اللازمة فقط.",
+      benefit:"يقلل بشكل كبير من قدرة المهاجم على التحرك داخل الشبكة (Lateral Movement) في حال اخترق نقطة واحدة، لأنه ما يوجد ثقة تلقائية بمجرد الدخول للشبكة الداخلية."
+    },
+    en:{ name:"Zero Trust Model", short:"Never trust automatically — verify everything.",
+      def:"Zero Trust is a security model built on the principle of \"never trust automatically, verify everything,\" whether a request comes from inside or outside the network.",
+      usage:"Applied through continuously verifying every user and device's identity before granting access, micro-segmenting the network, and granting only the minimum necessary privileges.",
+      benefit:"Greatly reduces an attacker's ability to move laterally within the network after breaching a single point, since there's no automatic trust just from being on the internal network."
+    }
+  }
+];
+
+/* ================= CERTIFICATIONS ================= */
+const certs = [
+  { id:"secplus", icon:"🎓", color:"var(--teal)",
+    ar:{ name:"CompTIA Security+", issuer:"CompTIA", level:"مبتدئ",
+      def:"شهادة تأسيسية معترف بها عالميًا تغطي المفاهيم الأساسية للأمن السيبراني، وتعتبر نقطة انطلاق شائعة لأي شخص يبي يدخل المجال.",
+      covers:"تغطي أساسيات الشبكات والتهديدات والهجمات، إدارة المخاطر، التشفير، أمن الهوية والوصول، والاستجابة للحوادث بشكل مبدئي.",
+      benefit:"تفتح الباب للوظائف التأسيسية في الأمن السيبراني، وتعتبر متطلب أساسي بكثير من الجهات الحكومية والعسكرية."
+    },
+    en:{ name:"CompTIA Security+", issuer:"CompTIA", level:"Entry-level",
+      def:"A globally recognized foundational certification covering core cybersecurity concepts, and a common starting point for anyone entering the field.",
+      covers:"Covers networking and threat fundamentals, attacks, risk management, cryptography, identity and access security, and basic incident response.",
+      benefit:"Opens the door to entry-level cybersecurity jobs, and is a baseline requirement for many government and military positions."
+    }
+  },
+  { id:"ceh", icon:"🕶️", color:"var(--rose)",
+    ar:{ name:"CEH — Certified Ethical Hacker", issuer:"EC-Council", level:"متوسط",
+      def:"شهادة متخصصة في القرصنة الأخلاقية، تركز على تعليم أساليب وأدوات المهاجمين الحقيقيين من منظور دفاعي واختباري مصرح به.",
+      covers:"تغطي مراحل الاختراق الأخلاقي من الاستطلاع وجمع المعلومات، فحص الثغرات، الاستغلال، وحتى تغطية الأثر، مع التعرف على أدوات القرصنة الشائعة.",
+      benefit:"مناسبة لمن يبي يتخصص في اختبار الاختراق والأمن الهجومي، وتُظهر للمشغّلين أن حاملها يفهم عقلية المهاجم."
+    },
+    en:{ name:"CEH — Certified Ethical Hacker", issuer:"EC-Council", level:"Intermediate",
+      def:"A specialized certification in ethical hacking, focused on teaching real attacker methods and tools from an authorized, defensive testing perspective.",
+      covers:"Covers the ethical hacking phases from reconnaissance and information gathering, vulnerability scanning, and exploitation, to covering tracks, along with common hacking tools.",
+      benefit:"Suited for those wanting to specialize in penetration testing and offensive security, and signals to employers that the holder understands an attacker's mindset."
+    }
+  },
+  { id:"oscp", icon:"⚔️", color:"var(--orange)",
+    ar:{ name:"OSCP — Offensive Security Certified Professional", issuer:"OffSec", level:"متقدم",
+      def:"من أصعب وأكثر الشهادات احترامًا في مجال اختبار الاختراق، تعتمد على اختبار عملي كامل يتطلب اختراق أنظمة حقيقية فعليًا خلال وقت محدد.",
+      covers:"تغطي اختبار اختراق الشبكات والأنظمة عمليًا، استغلال الثغرات يدويًا، تصعيد الصلاحيات، وكتابة تقرير فني احترافي.",
+      benefit:"معترف بها بشكل كبير بسوق العمل كدليل على مهارة عملية حقيقية وليست نظرية فقط، وتفتح فرص بمجال اختبار الاختراق المتقدم والفرق الحمراء."
+    },
+    en:{ name:"OSCP — Offensive Security Certified Professional", issuer:"OffSec", level:"Advanced",
+      def:"One of the toughest and most respected certifications in penetration testing, based on a fully hands-on exam requiring you to actually compromise real systems within a set time.",
+      covers:"Covers hands-on network and system penetration testing, manual exploitation, privilege escalation, and writing a professional technical report.",
+      benefit:"Widely recognized in the job market as proof of real practical skill rather than just theory, opening doors to advanced pentesting and red team roles."
+    }
+  },
+  { id:"cissp", icon:"🏛️", color:"var(--indigo)",
+    ar:{ name:"CISSP", issuer:"ISC2", level:"متقدم / إداري",
+      def:"من أرقى الشهادات الإدارية والتقنية بمجال أمن المعلومات، وتغطي مواضيع واسعة تجمع بين الجانب التقني والإداري.",
+      covers:"تغطي ثمانية مجالات معرفية تشمل إدارة المخاطر، أمن الأصول، هندسة الأمان، أمن الشبكات، إدارة الهوية والوصول، وأمن العمليات والتطوير.",
+      benefit:"مطلوبة بكثرة لوظائف إدارية وقيادية مثل مدير أمن معلومات (CISO) أو مستشار أمني، وتتطلب سنوات خبرة عملية معتمدة."
+    },
+    en:{ name:"CISSP", issuer:"ISC2", level:"Advanced / Managerial",
+      def:"One of the most prestigious managerial and technical certifications in information security, covering broad topics that blend technical and management perspectives.",
+      covers:"Covers eight knowledge domains including risk management, asset security, security architecture, network security, identity and access management, and security operations and development.",
+      benefit:"Heavily required for leadership roles like CISO or security consultant, and requires several years of verified professional experience."
+    }
+  },
+  { id:"cism", icon:"🧭", color:"var(--amber)",
+    ar:{ name:"CISM — Certified Information Security Manager", issuer:"ISACA", level:"إداري",
+      def:"شهادة تركز على الجانب الإداري والاستراتيجي لأمن المعلومات، موجهة لمن يدير برامج الأمن السيبراني على مستوى المؤسسة.",
+      covers:"تغطي حوكمة أمن المعلومات، إدارة المخاطر، تطوير وإدارة برامج الأمن، وإدارة الحوادث الأمنية.",
+      benefit:"مناسبة لمن يطمح لمنصب إداري مثل مدير أمن المعلومات، وتركز على الربط بين الأمن السيبراني وأهداف الأعمال."
+    },
+    en:{ name:"CISM — Certified Information Security Manager", issuer:"ISACA", level:"Managerial",
+      def:"A certification focused on the managerial and strategic side of information security, aimed at those managing cybersecurity programs at the organizational level.",
+      covers:"Covers information security governance, risk management, security program development and management, and security incident management.",
+      benefit:"Suited for those aspiring to a management role like information security manager, and emphasizes connecting cybersecurity to business goals."
+    }
+  },
+  { id:"cisa", icon:"🧾", color:"var(--sky)",
+    ar:{ name:"CISA — Certified Information Systems Auditor", issuer:"ISACA", level:"متوسط / إداري",
+      def:"شهادة متخصصة بتدقيق أنظمة المعلومات، موجهة لمن يعمل بمجال التدقيق والرقابة والامتثال.",
+      covers:"تغطي عملية تدقيق أنظمة المعلومات، حوكمة تقنية المعلومات، إدارة دورة حياة الأنظمة، وحماية أصول المعلومات.",
+      benefit:"مطلوبة بقوة لوظائف التدقيق الداخلي والخارجي وضمان الامتثال للمعايير التنظيمية والقانونية."
+    },
+    en:{ name:"CISA — Certified Information Systems Auditor", issuer:"ISACA", level:"Intermediate / Managerial",
+      def:"A specialized certification in auditing information systems, aimed at those working in audit, oversight, and compliance.",
+      covers:"Covers the information systems auditing process, IT governance, system lifecycle management, and protection of information assets.",
+      benefit:"Strongly required for internal and external audit roles and for ensuring compliance with regulatory and legal standards."
+    }
+  },
+  { id:"ccsp", icon:"☁️", color:"var(--emerald)",
+    ar:{ name:"CCSP — Certified Cloud Security Professional", issuer:"ISC2", level:"متقدم",
+      def:"شهادة متخصصة بأمن الحوسبة السحابية، تغطي كيفية تصميم وإدارة وتأمين البيئات السحابية.",
+      covers:"تغطي مفاهيم الحوسبة السحابية، أمن البيانات السحابية، أمن البنية التحتية السحابية، وإدارة الامتثال في البيئات السحابية.",
+      benefit:"مناسبة جدًا مع الانتقال المتزايد للشركات نحو السحابة، وتفتح فرص بوظائف أمن السحابة اللي يزيد الطلب عليها."
+    },
+    en:{ name:"CCSP — Certified Cloud Security Professional", issuer:"ISC2", level:"Advanced",
+      def:"A specialized certification in cloud computing security, covering how to design, manage, and secure cloud environments.",
+      covers:"Covers cloud computing concepts, cloud data security, cloud infrastructure security, and compliance management in cloud environments.",
+      benefit:"Highly relevant given the growing shift of companies to the cloud, opening doors to increasingly in-demand cloud security roles."
+    }
+  },
+  { id:"pentestplus", icon:"🧨", color:"var(--rose)",
+    ar:{ name:"CompTIA PenTest+", issuer:"CompTIA", level:"متوسط",
+      def:"شهادة تركز على اختبار الاختراق وإدارة الثغرات بشكل عملي ومتوازن بين الجانب التقني والإداري.",
+      covers:"تغطي التخطيط لاختبار الاختراق، جمع المعلومات، تحديد الثغرات، الاستغلال، وكتابة التقارير الفنية.",
+      benefit:"خطوة جيدة بعد Security+ لمن يبي يتخصص باختبار الاختراق قبل الانتقال لشهادات أصعب مثل OSCP."
+    },
+    en:{ name:"CompTIA PenTest+", issuer:"CompTIA", level:"Intermediate",
+      def:"A certification focused on penetration testing and vulnerability management, balancing technical and management perspectives.",
+      covers:"Covers planning a penetration test, information gathering, identifying vulnerabilities, exploitation, and writing technical reports.",
+      benefit:"A good step after Security+ for those wanting to specialize in penetration testing before moving on to harder certifications like OSCP."
+    }
+  },
+  { id:"cysa", icon:"📡", color:"var(--violet)",
+    ar:{ name:"CompTIA CySA+", issuer:"CompTIA", level:"متوسط",
+      def:"شهادة تركز على التحليل الأمني السلوكي، الكشف عن التهديدات، والاستجابة للحوادث من منظور مركز العمليات الأمنية (SOC).",
+      covers:"تغطي تحليل البيانات الأمنية، اكتشاف السلوك الشاذ، الاستجابة للحوادث، وإدارة الثغرات.",
+      benefit:"مناسبة جدًا لمن يبي يشتغل بمركز عمليات أمنية (SOC Analyst) أو بفرق كشف التهديدات."
+    },
+    en:{ name:"CompTIA CySA+", issuer:"CompTIA", level:"Intermediate",
+      def:"A certification focused on behavioral security analysis, threat detection, and incident response from a SOC perspective.",
+      covers:"Covers security data analysis, detecting anomalous behavior, incident response, and vulnerability management.",
+      benefit:"Well suited for those wanting to work as a SOC analyst or on threat detection teams."
+    }
+  },
+  { id:"iso27001", icon:"📘", color:"var(--amber)",
+    ar:{ name:"ISO 27001 Lead Auditor", issuer:"Various Accredited Bodies", level:"متقدم / إداري",
+      def:"شهادة معتمدة تؤهل حاملها لتدقيق أنظمة إدارة أمن المعلومات وفق المعيار الدولي ISO/IEC 27001.",
+      covers:"تغطي متطلبات معيار ISO 27001، عملية التدقيق الداخلي والخارجي، وكيفية تقييم مدى التزام المؤسسة بضوابط أمن المعلومات.",
+      benefit:"تفتح فرص العمل كمدقق معتمد لأنظمة إدارة أمن المعلومات، وتعزز فرص العمل الاستشاري بمجال الامتثال والحوكمة."
+    },
+    en:{ name:"ISO 27001 Lead Auditor", issuer:"Various Accredited Bodies", level:"Advanced / Managerial",
+      def:"An accredited certification that qualifies its holder to audit Information Security Management Systems against the ISO/IEC 27001 international standard.",
+      covers:"Covers the requirements of the ISO 27001 standard, the internal and external audit process, and how to assess an organization's adherence to information security controls.",
+      benefit:"Opens up work as an accredited ISMS auditor, and strengthens opportunities in compliance and governance consulting."
+    }
+  }
+];
+
+/* ================= STATE & NAV ================= */
+let lang = 'ar';
+let path = []; // stack of {type,id}
+
+const app = document.getElementById('app');
+const statsRow = document.getElementById('statsRow');
+
+function applyStaticText(){
+  const t = UI[lang];
+  document.getElementById('brandName').innerHTML = t.brand;
+  document.getElementById('heroEyebrow').textContent = t.eyebrow;
+  document.getElementById('footerText').innerHTML = t.footer;
+  document.getElementById('optAr').classList.toggle('active', lang==='ar');
+  document.getElementById('optEn').classList.toggle('active', lang==='en');
+  document.title = lang==='ar' ? 'خريطة الأمن السيبراني' : 'Cybersecurity Domains Map';
+}
+
+function renderStats(){
+  const t = UI[lang];
+  statsRow.innerHTML = `
+    <div class="stat"><b>${domains.length}</b><span>${t.statDomains}</span></div>
+    <div class="stat"><b>${fundamentals.length}</b><span>${t.statSubs}</span></div>
+    <div class="stat"><b>${certs.length}</b><span>${t.statCerts}</span></div>
+  `;
+}
+
+function updateHero(){
+  const t = UI[lang];
+  const hero = document.getElementById('heroSection');
+  if(path.length === 0){
+    hero.style.display='block';
+    document.getElementById('heroTitle').textContent = t.title;
+    document.getElementById('heroSubtitle').textContent = t.subtitle;
+  } else {
+    hero.style.display='none';
+  }
+}
+
+function breadcrumbHTML(items){
+  // items: [{label, onclick}] last item is current
+  return `<div class="breadcrumb">` + items.map((it,i)=>{
+    const isLast = i === items.length-1;
+    const sep = i>0 ? `<span class="sep">${lang==='ar'?'\u2190':'\u2192'}</span>` : '';
+    return sep + `<span class="crumb ${isLast?'current':''}" ${isLast?'':`onclick="${it.onclick}"`}>${it.label}</span>`;
+  }).join('') + `</div>`;
+}
+
+function searchBar(placeholder, oninput){
+  return `<div class="search-wrap"><input id="searchInput" type="text" placeholder="${placeholder}" oninput="${oninput}"><span class="icon">🔎</span></div>`;
+}
+
+function filterGrid(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.toggle('hidden', q && !c.dataset.name.includes(q));
+  });
+}
+
+function render(){
+  const t = UI[lang];
+  updateHero();
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(path.length === 0){
+    renderHome();
+    return;
+  }
+
+  const top = path[0];
+  if(top.type === 'domains'){
+    if(path.length === 1) renderCategories();
+    else if(path.length === 2) renderCategoryDomains(path[1].id);
+    else renderDomainDetail(path[2].id);
+  } else if(top.type === 'fundamentals'){
+    if(path.length === 1) renderFundamentalsList();
+    else renderFundamentalDetail(path[1].id);
+  } else if(top.type === 'certs'){
+    if(path.length === 1) renderCertsList();
+    else renderCertDetail(path[1].id);
+  }
+}
+
+function renderHome(){
+  const t = UI[lang];
+  app.innerHTML = `
+    <div class="hub-grid">
+      ${t.hubs.map(h => `
+        <div class="hub-card" style="--c:${h.color}" onclick="openHub('${h.id}')">
+          <div class="icon">${h.icon}</div>
+          <h3>${h.name}</h3>
+          <p>${h.desc}</p>
+          <div class="go">${t.exploreLabel}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function openHub(id){ path = [{type:id}]; render(); }
+function goHome(){ path = []; render(); }
+function goToPath(idx){ path = path.slice(0, idx+1); render(); }
+function goBack(){ path.pop(); render(); }
+
+/* ---- domains hub ---- */
+function renderCategories(){
+  const t = UI[lang];
+  const crumbs = [
+    { label:t.home, onclick:'goHome()' },
+    { label:t.hubs.find(h=>h.id==='domains').name }
+  ];
+  app.innerHTML = breadcrumbHTML(crumbs) +
+    `<div class="section-label"><h2>${t.categoriesLabel}</h2><div class="line"></div></div>` +
+    `<div class="grid">` +
+    categories.map(cat => `
+      <div class="card" style="--c:${cat.color}" onclick="openCategory('${cat.id}')">
+        <div class="top"><div class="icon">${cat.icon}</div><div class="tag">${cat[lang].name.slice(0,0)}${categoryDomainCount(cat.id)} ${lang==='ar'?'قسم':'domains'}</div></div>
+        <h3>${cat[lang].name}</h3>
+        <p>${cat[lang].desc}</p>
+        <div class="go">${t.exploreLabel}</div>
+      </div>
+    `).join('') + `</div>`;
+}
+function categoryDomainCount(catId){ return domains.filter(d=>d.category===catId).length; }
+
+function openCategory(catId){ path = [{type:'domains'}, {id:catId}]; render(); }
+
+function renderCategoryDomains(catId){
+  const t = UI[lang];
+  const cat = categories.find(c=>c.id===catId);
+  const crumbs = [
+    { label:t.home, onclick:'goHome()' },
+    { label:t.hubs.find(h=>h.id==='domains').name, onclick:'goToPath(0)' },
+    { label:cat[lang].name }
+  ];
+  const list = domains.filter(d=>d.category===catId);
+  app.innerHTML = breadcrumbHTML(crumbs) +
+    `<div class="section-label"><h2>${cat[lang].name}</h2><div class="line"></div><small>${list.length} ${t.domainsInCatLabel}</small></div>` +
+    searchBar(t.searchPh, 'filterGrid()') +
+    `<div class="grid">` +
+    list.map(d => `
+      <div class="card" style="--c:${d.color}" data-name="${d[lang].name.toLowerCase()}" onclick="openDomain('${d.id}')">
+        <div class="top"><div class="icon">${d.icon}</div><div class="tag">${d[lang].tag}</div></div>
+        <h3>${d[lang].name}</h3>
+        <p>${d[lang].short}</p>
+        <div class="go">${t.exploreLabel}</div>
+      </div>
+    `).join('') + `</div>`;
+}
+
+function openDomain(id){
+  const d = domains.find(x=>x.id===id);
+  path = [{type:'domains'}, {id:d.category}, {id:id}];
+  render();
+}
+
+function renderDomainDetail(id){
+  const d = domains.find(x=>x.id===id);
+  const cat = categories.find(c=>c.id===d.category);
+  const t = UI[lang];
+  const c = d[lang];
+  const crumbs = [
+    { label:t.home, onclick:'goHome()' },
+    { label:t.hubs.find(h=>h.id==='domains').name, onclick:'goToPath(0)' },
+    { label:cat[lang].name, onclick:'goToPath(1)' },
+    { label:c.name }
+  ];
+  const others = domains.filter(x=>x.category===d.category && x.id!==id).slice(0,3);
+  app.innerHTML = breadcrumbHTML(crumbs) + `<div id="detail" style="display:block">` +
+    `<div class="detail-head" style="--c:${d.color}"><div class="icon">${d.icon}</div><div><h2>${c.name}</h2><div class="tag">${c.tag}</div></div></div>` +
+    `<div class="panel" style="--c:${d.color}"><h4>${t.defLabel}</h4><p class="def">${c.def}</p></div>` +
+    `<div class="panel" style="--c:${d.color}"><h4>${t.focusLabel}</h4><ul class="focus-list">${c.focus.map(f=>`<li><span class="dot">◆</span><span>${f}</span></li>`).join('')}</ul></div>` +
+    `<div class="panel" style="--c:${d.color}"><h4>${t.subsLabel}</h4><div class="chips">${c.subs.map(s=>`<span class="chip">${s}</span>`).join('')}</div></div>` +
+    (others.length ? `<div class="panel" style="--c:${d.color}"><h4>${t.relatedLabel}</h4><div class="related">${others.map(o=>`<div class="r-card" onclick="openDomain('${o.id}')">${o.icon} ${o[lang].name}</div>`).join('')}</div></div>` : '') +
+    `</div>`;
+}
+
+/* ---- fundamentals hub ---- */
+function renderFundamentalsList(){
+  const t = UI[lang];
+  const crumbs = [ { label:t.home, onclick:'goHome()' }, { label:t.hubs.find(h=>h.id==='fundamentals').name } ];
+  app.innerHTML = breadcrumbHTML(crumbs) +
+    `<div class="section-label"><h2>${t.fundamentalsLabel}</h2><div class="line"></div><small>${fundamentals.length}</small></div>` +
+    searchBar(t.searchPh, 'filterGrid()') +
+    `<div class="grid">` +
+    fundamentals.map(f => `
+      <div class="card" style="--c:${f.color}" data-name="${f[lang].name.toLowerCase()}" onclick="openFundamental('${f.id}')">
+        <div class="top"><div class="icon">${f.icon}</div></div>
+        <h3>${f[lang].name}</h3>
+        <p>${f[lang].short}</p>
+        <div class="go">${t.exploreLabel}</div>
+      </div>
+    `).join('') + `</div>`;
+}
+
+function openFundamental(id){ path = [{type:'fundamentals'}, {id}]; render(); }
+
+function renderFundamentalDetail(id){
+  const f = fundamentals.find(x=>x.id===id);
+  const t = UI[lang];
+  const c = f[lang];
+  const crumbs = [
+    { label:t.home, onclick:'goHome()' },
+    { label:t.hubs.find(h=>h.id==='fundamentals').name, onclick:'goToPath(0)' },
+    { label:c.name }
+  ];
+  const idx = fundamentals.findIndex(x=>x.id===id);
+  const others = fundamentals.filter((x,i)=>i!==idx).sort(()=>0.5-Math.random()).slice(0,3);
+  app.innerHTML = breadcrumbHTML(crumbs) + `<div id="detail" style="display:block">` +
+    `<div class="detail-head" style="--c:${f.color}"><div class="icon">${f.icon}</div><div><h2>${c.name}</h2></div></div>` +
+    `<div class="panel" style="--c:${f.color}"><h4>${t.defLabel}</h4><p class="def">${c.def}</p></div>` +
+    `<div class="panel" style="--c:${f.color}"><h4>${t.usageLabel}</h4><p class="def">${c.usage}</p></div>` +
+    `<div class="panel" style="--c:${f.color}"><h4>${t.benefitLabel}</h4><p class="def">${c.benefit}</p></div>` +
+    (others.length ? `<div class="panel" style="--c:${f.color}"><h4>${t.relatedLabel}</h4><div class="related">${others.map(o=>`<div class="r-card" onclick="openFundamental('${o.id}')">${o.icon} ${o[lang].name}</div>`).join('')}</div></div>` : '') +
+    `</div>`;
+}
+
+/* ---- certs hub ---- */
+function renderCertsList(){
+  const t = UI[lang];
+  const crumbs = [ { label:t.home, onclick:'goHome()' }, { label:t.hubs.find(h=>h.id==='certs').name } ];
+  app.innerHTML = breadcrumbHTML(crumbs) +
+    `<div class="section-label"><h2>${t.certsLabel}</h2><div class="line"></div><small>${certs.length}</small></div>` +
+    searchBar(t.searchPh, 'filterGrid()') +
+    `<div class="grid">` +
+    certs.map(cert => `
+      <div class="card" style="--c:${cert.color}" data-name="${cert[lang].name.toLowerCase()}" onclick="openCert('${cert.id}')">
+        <div class="top"><div class="icon">${cert.icon}</div><div class="tag">${cert[lang].level}</div></div>
+        <h3>${cert[lang].name}</h3>
+        <p>${cert[lang].def}</p>
+        <div class="level">${t.issuerLabel}: ${cert[lang].issuer}</div>
+        <div class="go">${t.exploreLabel}</div>
+      </div>
+    `).join('') + `</div>`;
+}
+
+function openCert(id){ path = [{type:'certs'}, {id}]; render(); }
+
+function renderCertDetail(id){
+  const cert = certs.find(x=>x.id===id);
+  const t = UI[lang];
+  const c = cert[lang];
+  const crumbs = [
+    { label:t.home, onclick:'goHome()' },
+    { label:t.hubs.find(h=>h.id==='certs').name, onclick:'goToPath(0)' },
+    { label:c.name }
+  ];
+  const idx = certs.findIndex(x=>x.id===id);
+  const others = certs.filter((x,i)=>i!==idx).sort(()=>0.5-Math.random()).slice(0,3);
+  app.innerHTML = breadcrumbHTML(crumbs) + `<div id="detail" style="display:block">` +
+    `<div class="detail-head" style="--c:${cert.color}"><div class="icon">${cert.icon}</div><div><h2>${c.name}</h2>` +
+    `<div class="meta-row"><span class="meta-pill">${t.issuerLabel}: ${c.issuer}</span><span class="meta-pill">${t.levelLabel}: ${c.level}</span></div></div></div>` +
+    `<div class="panel" style="--c:${cert.color}"><h4>${t.defLabel}</h4><p class="def">${c.def}</p></div>` +
+    `<div class="panel" style="--c:${cert.color}"><h4>${t.coversLabel}</h4><p class="def">${c.covers}</p></div>` +
+    `<div class="panel" style="--c:${cert.color}"><h4>${t.certBenefitLabel}</h4><p class="def">${c.benefit}</p></div>` +
+    (others.length ? `<div class="panel" style="--c:${cert.color}"><h4>${t.relatedLabel}</h4><div class="related">${others.map(o=>`<div class="r-card" onclick="openCert('${o.id}')">${o.icon} ${o[lang].name}</div>`).join('')}</div></div>` : '') +
+    `</div>`;
+}
+
+function toggleLang(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  document.getElementById('htmlRoot').setAttribute('lang', lang);
+  document.getElementById('htmlRoot').setAttribute('dir', lang==='ar' ? 'rtl' : 'ltr');
+  applyStaticText();
+  renderStats();
+  render();
+}
+
+applyStaticText();
+renderStats();
+render();
+
+/* ================= BACKGROUND ANIMATION ================= */
+const canvas = document.getElementById('rain');
+const ctx = canvas.getContext('2d');
+let w,h,cols,drops;
+const chars = "01アイウエオﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ0101#$%&{}";
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  cols = Math.floor(w/22);
+  drops = new Array(cols).fill(0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+  ctx.fillStyle = 'rgba(10,17,32,0.10)';
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = 'rgba(45,212,191,0.6)';
+  ctx.font = '15px monospace';
+  for(let i=0;i<drops.length;i++){
+    const text = chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(text, i*22, drops[i]*20);
+    if(drops[i]*20 > h && Math.random() > 0.975) drops[i]=0;
+    drops[i]++;
+  }
+}
+if(!reduceMotion){
+  setInterval(draw, 65);
+}
+
+/* mouse-follow glow for interactivity */
+const glow = document.getElementById('glow');
+window.addEventListener('mousemove', (e)=>{
+  glow.style.setProperty('--mx', e.clientX + 'px');
+  glow.style.setProperty('--my', e.clientY + 'px');
+});
+window.addEventListener('touchmove', (e)=>{
+  if(e.touches[0]){
+    glow.style.setProperty('--mx', e.touches[0].clientX + 'px');
+    glow.style.setProperty('--my', e.touches[0].clientY + 'px');
+  }
+}, {passive:true});
+
+</script>
+</body>
+</html>
